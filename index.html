@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q4 Drill 1</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background-image: url('drill2 bg.AVIF');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .container {
+            background-color: rgb(20, 11, 21);
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 1px solid rgba(0, 0, 0, 0.776);
+        }
+
+        input {
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+
+        .output {
+            margin-top: 15px;
+            text-align: left;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="color: rgb(255, 185, 87);">Heat Index Checker</h2>
+        <h4 style="color: rgb(255, 186, 83);">Degree in ℃</h4>
+        <input type="number" id="score" placeholder="Enter Temperature (°C)">
+
+        <h4 style="color: rgb(255, 186, 83);">Humidity in %</h4>
+        <input type="number" id="humidity" placeholder="Enter Humidity (%)">
+
+        <br>
+        <button onclick="checkHeatIndex()" style="background-color: yellow;">Check</button>
+
+        <div class="output">
+            <p id="status"></p>
+            <p id="temperature"></p>
+        </div>
+    </div>
+
+    <script>
+        
+        function checkHeatIndex() {
+            var tempInput = document.getElementById("score").value;
+            var humidityInput = document.getElementById("humidity").value;
+
+            if (tempInput === "" || humidityInput === "") {
+                window.alert("Please enter both temperature and humidity.");
+                return;
+            }
+
+            var temperature = Number(tempInput);
+            var humidity = Number(humidityInput);
+
+            
+            var heatIndex = temperature + (0.33 * humidity) - 4;
+
+            var status = "";
+
+          
+            if (heatIndex <= 27) {
+                status = "Comfortable / Cool";
+            } else if (heatIndex >= 28 && heatIndex <= 32) {
+                status = "Warm";
+            } else if (heatIndex >= 33 && heatIndex <= 37) {
+                status = "Hot";
+            } else if (heatIndex >= 38 && heatIndex <= 41) {
+                status = "Very Hot / Caution";
+            } else if (heatIndex >= 42) {
+                status = "Extreme Heat / Danger";
+            }
+
+            
+            window.alert(
+                "Temperature: " + temperature + "°C\n" +
+                "Humidity: " + humidity + "%\n" +
+                "Heat Index: " + heatIndex.toFixed(1) + "°C\n" +
+                "Status: " + status
+            );
+
+            document.getElementById("status").innerHTML = "Status: " + status;
+            document.getElementById("temperature").innerHTML = "Heat Index: " + heatIndex.toFixed(1) + "°C";
+        }
+
+     
+        
+    </script>
+
+    
+</body>
+</html>
